@@ -21,7 +21,7 @@ pub fn run() {
             let main_window = tauri::WebviewWindowBuilder::new(
                 app,
                 "main",
-                tauri::WebviewUrl::Custom(url)
+                tauri::WebviewUrl::External(url)
             )
             .title("爱瑟菲室内设计事务所")
             .maximized(true)
