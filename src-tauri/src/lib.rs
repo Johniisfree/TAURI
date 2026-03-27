@@ -8,20 +8,19 @@ pub fn run() {
             let app_handle = app.handle().clone();
 
             // Native Menu System
-            if let Ok(quit_item) = PredefinedMenuItem::quit(app, None::<&str>) {
-                if let Ok(file_menu) = Submenu::with_items(app, "File", true, &[&quit_item]) {
-                    if let Ok(menu) = Menu::with_items(app, &[&file_menu]) {
+            if let Ok(quit_item) = PredefinedMenuItem::quit(&app_handle, None::<&str>) {
+                if let Ok(file_menu) = Submenu::with_items(&app_handle, "File", true, &[&quit_item]) {
+                    if let Ok(menu) = Menu::with_items(&app_handle, &[&file_menu]) {
                         let _ = app.set_menu(menu);
                     }
                 }
             }
 
             // Create main window dynamically to apply initialization scripts safely
-            let url: url::Url = "https://lovart.ai".parse().unwrap();
             let main_window = tauri::WebviewWindowBuilder::new(
                 app,
                 "main",
-                tauri::WebviewUrl::External(url)
+                tauri::WebviewUrl::External("https://lovart.ai".parse().unwrap())
             )
             .title("爱瑟菲室内设计事务所")
             .maximized(true)
